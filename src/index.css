@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('/assets/fonts/NeueMontreal-Regular.woff2') format('woff2'),
+       url('/assets/fonts/NeueMontreal-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: local('Poppins'), local('Poppins-Regular');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: local('Poppins Bold'), local('Poppins-Bold');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Hide default cursor on desktop devices */
+@media (min-width: 1024px) {
+  * {
+    cursor: none !important;
+  }
+}
+
+html, body {
+  background-color: #101010;
+  color: #FFFDF9;
+  font-family: 'Neue Montreal', 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #101010;
+}
+::-webkit-scrollbar-thumb {
+  background: #6F879C;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFFDF9;
+}
+
+/* Smooth Scroll Lenis */
+html.lenis {
+  height: auto;
+}
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis-stopped {
+  overflow: hidden;
+}
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* WebGL Canvas */
+#webgl-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#webgl-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background-color: #101010;
+  pointer-events: none;
+}
+
+/* Custom Utilities */
+.text-clamp-hero {
+  font-size: clamp(3.2rem, 1.5684rem + 8.3509vw, 15rem);
+}
+
+.text-clamp-heading {
+  font-size: clamp(2.4rem, 2.2421rem + 5.7544vw, 11rem);
+}
+
+.text-clamp-body {
+  font-size: clamp(1.4rem, 1.5947rem + 0.2807vw, 1.9rem);
+}
+
+.text-clamp-title {
+  font-size: clamp(1.5rem, 1.3895rem + 0.5614vw, 2.2rem);
+}
+
+/* Text Splitting Mask */
+.split-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.split-line {
+  display: block;
+  transform: translateY(100%);
+  transition: transform 0.8s cubic-bezier(0.52, 0.01, 0, 1);
+  will-change: transform;
+}
+
+[data-inview="true"] .split-line {
+  transform: translateY(0);
+}

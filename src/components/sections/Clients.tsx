@@ -42,7 +42,7 @@ export const Clients: React.FC = () => {
   return (
     <section 
       id="work"
-      className="relative w-full py-24 md:py-32 overflow-hidden z-10 bg-background"
+      className="relative w-full py-24 md:py-32 overflow-hidden z-10 bg-transparent"
       onMouseEnter={() => setCursorType('default')}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16">

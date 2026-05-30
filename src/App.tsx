@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -25,8 +25,6 @@ import { CursorProvider } from './context/CursorContext';
 gsap.registerPlugin(ScrollTrigger);
 
 const App: React.FC = () => {
-  const [scrollRatio, setScrollRatio] = useState(0);
-
   useEffect(() => {
     // 1. Initialize Lenis Smooth Scroll
     const lenis = new Lenis({
@@ -38,12 +36,6 @@ const App: React.FC = () => {
     // 2. Connect ScrollTrigger to Lenis
     lenis.on('scroll', () => {
       ScrollTrigger.update();
-      
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) {
-        // Track precise scroll progress [0, 1] for 3D timeline interpolation
-        setScrollRatio(lenis.scroll / totalScroll);
-      }
     });
 
     // 3. Connect GSAP Ticker to Lenis Raf
@@ -52,14 +44,6 @@ const App: React.FC = () => {
     };
     gsap.ticker.add(tickerUpdate);
     gsap.ticker.lagSmoothing(0);
-
-    // Initial check for ratio in case page is refreshed halfway down
-    setTimeout(() => {
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) {
-        setScrollRatio(window.scrollY / totalScroll);
-      }
-    }, 100);
 
     return () => {
       lenis.destroy();
@@ -70,10 +54,12 @@ const App: React.FC = () => {
   return (
     <CursorProvider>
       {/* 3D Glass Block Background Layer */}
-      <WebGLBackground scrollRatio={scrollRatio} />
+      <WebGLBackground />
       
       {/* Custom Reactive Cursor (Hidden on Touch/Mobile devices) */}
       <Cursor />
+
+      <div id="transitionMaskBlock" className="absolute inset-0 pointer-events-none z-0" />
 
       {/* Main Container Wrapper */}
       <div className="relative w-full min-h-screen text-primary select-none z-10">

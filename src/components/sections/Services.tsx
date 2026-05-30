@@ -45,6 +45,7 @@ export const Services: React.FC = () => {
 
   return (
     <section 
+      id="services-section"
       className="relative w-full py-16 md:py-24 px-6 md:px-12 max-w-7xl mx-auto z-10"
       onMouseLeave={() => setCursorType('default')}
     >

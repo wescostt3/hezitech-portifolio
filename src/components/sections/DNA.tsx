@@ -54,6 +54,7 @@ export const DNA: React.FC = () => {
 
   return (
     <section 
+      id="dna-section"
       ref={sectionRef}
       className="relative w-full py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto z-10 flex flex-col justify-center"
       onMouseEnter={() => setCursorType('default')}

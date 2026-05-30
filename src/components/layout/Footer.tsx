@@ -2,7 +2,7 @@ import React from 'react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="relative z-10 w-full bg-[#101010] text-[#6F879C] border-t border-[#6F879C]/10 px-6 py-12 md:px-12 md:py-16">
+    <footer className="relative z-10 w-full bg-transparent text-[#6F879C] border-t border-[#6F879C]/10 px-6 py-12 md:px-12 md:py-16">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between space-y-6 md:space-y-0">
         
         {/* Email & Socials */}

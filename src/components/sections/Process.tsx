@@ -78,7 +78,7 @@ export const Process: React.FC = () => {
   return (
     <section 
       ref={containerRef}
-      id="process"
+      id="process-section"
       className="relative w-full py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto z-10"
       onMouseEnter={() => setCursorType('default')}
     >

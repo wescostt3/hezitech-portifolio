@@ -59,7 +59,7 @@ export const Team: React.FC = () => {
 
   return (
     <section 
-      id="team"
+      id="team-section"
       className="relative w-full py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto z-10"
       onMouseEnter={() => setCursorType('default')}
     >

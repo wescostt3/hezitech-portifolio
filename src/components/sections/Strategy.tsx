@@ -54,7 +54,7 @@ export const Strategy: React.FC = () => {
   return (
     <section 
       ref={sectionRef}
-      id="expertise"
+      id="strategy"
       className="relative w-full py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto z-10 flex flex-col justify-center"
       onMouseEnter={() => setCursorType('default')}
     >
